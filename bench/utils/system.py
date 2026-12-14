@@ -82,7 +82,7 @@ def init(
 
 	# remote apps
 	else:
-		frappe_path = frappe_path or "https://github.com/HarryPaulo/frappe.git" # **** IVY ****: Change to HarryPaulo
+		frappe_path = frappe_path or "https://github.com/ivy-solucoes/frappe.git" # **** IVY ****: Change to ivy-solucoes
 		is_valid_frappe_branch(frappe_path=frappe_path, frappe_branch=frappe_branch)
 		get_app(
 			frappe_path,
