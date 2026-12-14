@@ -1,4 +1,4 @@
-VERSION = "5.29.7"
+VERSION = "5.31.1"
 PROJECT_NAME = "frappe-bench"
 FRAPPE_VERSION = None
 current_path = None
