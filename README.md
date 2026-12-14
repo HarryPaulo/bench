@@ -95,7 +95,7 @@ Here are the arguments for the easy-install script
 <summary><b>Build custom images</b></summary>
 
 ```txt
-usage: easy-install.py build [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION] [-a APPS] [-s SITES] [-e EMAIL]
+usage: easy-install.py build [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION] [-a APPS] [-s SITES] [-e EMAIL] [--confirm-site-mismatch]
                              [-p] [-r FRAPPE_PATH] [-b FRAPPE_BRANCH] [-j APPS_JSON] [-t TAGS] [-c CONTAINERFILE]
                              [-y PYTHON_VERSION] [-d NODE_VERSION] [-x] [-u]
 
@@ -117,6 +117,8 @@ options:
                         Site Name(s) for your production bench
   -e EMAIL, --email EMAIL
                         Add email for the SSL.
+  --confirm-site-mismatch
+                        Allow overwriting existing .env sites when --sitename differs from configured sites inside the .env
   -p, --push            Push the built image to registry
   -r FRAPPE_PATH, --frappe-path FRAPPE_PATH
                         Frappe Repository to use, default: https://github.com/frappe/frappe
@@ -140,7 +142,7 @@ options:
 <summary><b>Deploy using compose</b></summary>
 
 ```txt
-usage: easy-install.py deploy [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION] [-a APPS] [-s SITES] [-e EMAIL]
+usage: easy-install.py deploy [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION] [-a APPS] [-s SITES] [-e EMAIL] [--confirm-site-mismatch]
 
 options:
   -h, --help            show this help message and exit
@@ -160,6 +162,8 @@ options:
                         Site Name(s) for your production bench
   -e EMAIL, --email EMAIL
                         Add email for the SSL.
+  --confirm-site-mismatch
+                        Allow overwriting existing .env sites when --sitename differs from configured sites inside the .env
 ```
 </details>
 
@@ -167,7 +171,7 @@ options:
 <summary><b>Upgrade existing project</b></summary>
 
 ```txt
-usage: easy-install.py upgrade [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION]
+usage: easy-install.py upgrade [-h] [-n PROJECT] [-i IMAGE] [-q] [-m HTTP_PORT] [-v VERSION] [--confirm-site-mismatch]
 
 options:
   -h, --help            show this help message and exit
@@ -182,6 +186,8 @@ options:
                         Http port in case of no-ssl
   -v VERSION, --version VERSION
                         ERPNext or image version to install, defaults to latest stable
+  --confirm-site-mismatch
+                        Allow overwriting existing .env sites when --sitename differs from configured sites inside the .env
 ```
 </details>
 
@@ -250,6 +256,8 @@ Note:
 - `--project=actions_test`, name of the project, compose file with project name will be stored in user home directory.
 - `--email=test@frappe.io`, valid email for letsencrypt certificate expiry notification.
 - `--apps-json`, path to json file with list of apps to be added to bench.
+- `SITES_RULE` is used for site routing rules (Traefik v3). Legacy `SITES` values are still read for backward compatibility, but are deprecated.
+- If `--sitename` differs from existing sites in `<project>.env`, setup aborts unless `--confirm-site-mismatch` is provided.
 
 #### Troubleshooting
 
@@ -301,6 +309,27 @@ In case the setup fails, the log file is saved under `$HOME/easy-install.log`. Y
 	```sh
 	$ bench --help
 	```
+
+## Shell Completion
+
+Bench supports tab completion for bash and zsh.
+
+Run interactively to pick a shell and install location:
+
+```sh
+bench completions
+```
+
+Or pass flags to skip the prompts:
+
+```sh
+bench completions --zsh
+bench completions --bash
+```
+
+> **Note:** Run this from your frappe-bench directory. The command detects the bench root from the current working directory to include your installed apps' commands in the completion script.
+
+This writes a completion script to `~/.config/bench/` and appends a `source` line to your shell rc file. Re-run it after installing new apps or upgrading bench, since the script is generated from the current command tree.
 
 
 For more in-depth information on commands and their usage, follow [Commands and Usage](https://github.com/frappe/bench/blob/develop/docs/commands_and_usage.md). As for a consolidated list of bench commands, check out [Bench Usage](https://github.com/frappe/bench/blob/develop/docs/bench_usage.md).
